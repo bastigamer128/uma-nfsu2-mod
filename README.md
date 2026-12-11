@@ -6,9 +6,9 @@ que corren de verdad: animación de trote y carrera según la velocidad, galope 
 HUD estilo Uma Musume (panel PACE, FINAL SPURT), vuelta de victoria y física de "corredora".
 
 > [!IMPORTANT]
-> **Este repositorio no trae ningún archivo del juego ni de Uma Musume.** Necesitas tu propia copia del
-> disco de Xbox (extraída) y conseguir por tu cuenta los modelos 3D y las voces. Aquí solo hay código,
-> scripts y parches.
+> **Este repositorio no trae ningún archivo del juego.** Necesitas tu propia copia del disco de Xbox
+> (extraída). Aquí hay código, scripts, parches y los modelos 3D de las Umas (`Modelos/`). Las voces no
+> están incluidas.
 
 ## Umas incluidas
 
@@ -37,6 +37,7 @@ Además, Tazuna Hayakawa reemplaza a la chica de la bandera.
 patches/nfsu2-sw-uma.patch   cambios al port (motor del mod: animación, render Vulkan/GL, audio, HUD, física)
                              contra nfsu2-sw commit d3bbc30
 patches/gen_manual.patch     ganchos en el C generado desde tu default.xbe (gen/recomp_*.c)
+Modelos/*.glb                modelos 3D de las 14 Umas y de Tazuna (de Cygames, ver Créditos)
 umas/<id>.json               una ficha por Uma: auto, piezas, textura, hitbox, cámara, física, voces
 uma_build.py                 pipeline: audio, bake, patch, tex, logo, gen, build, deploy
 uma_pipeline/                scripts (Blender y Python) que usa uma_build.py
@@ -55,9 +56,9 @@ deploy_vk.ps1                copia el NRO y los datos a la SD (F:)
   * Python 3 con `Pillow`, `numpy` y `capstone`.
   * Blender 4.3 (variable de entorno `BLENDER` con la ruta a `blender.exe`).
   * ffmpeg en el PATH.
-* Los **modelos `.glb`** de cada Uma (en `Modelos\`, nombres en `umas\<id>.json`, clave `model`), sus **voces**
-  (`sound assets\`, clave `voices`), un sonido de galope y la animación `uma_anim_pkg\Umamusume_Running anim.anim`.
-  No se distribuyen aquí.
+* Las **voces** de cada Uma (`sound assets\`, rutas en `umas\<id>.json`, clave `voices`), un sonido de galope
+  y la animación `uma_anim_pkg\Umamusume_Running anim.anim`. No se distribuyen aquí. Los modelos `.glb` ya vienen
+  en `Modelos\`.
 
 ## Instalación (manual, por ahora)
 
@@ -79,7 +80,7 @@ Se está preparando un instalador que haga todo esto solo. Mientras tanto:
    ```
    git apply --ignore-whitespace patches/gen_manual.patch
    ```
-4. **Umas.** Con los modelos y voces en su sitio:
+4. **Umas.** Con las voces y la animación en su sitio:
    ```
    python uma_build.py --all --steps audio,bake,patch,tex,logo,gen
    python uma_pipeline/tazuna_npc.py
@@ -126,9 +127,10 @@ Se ajustan en `sdmc:/switch/nfsu2x/nfsu2x_env.txt` (una línea `CLAVE=valor`). A
 * [xboxrecomp](https://github.com/sp00nznet/xboxrecomp): el kit de recompilación estática que usa el port.
 * **Basti** ([bastigamer128](https://github.com/bastigamer128)): el mod.
 * *Need for Speed: Underground 2* es de Electronic Arts. *Uma Musume Pretty Derby* y sus personajes, modelos y voces
-  son de Cygames. Este es un proyecto de fans, sin fines de lucro y sin relación con ninguna de las dos.
+  son de Cygames. Los modelos de `Modelos/` son de Cygames y se incluyen solo para este mod de fans; si
+  Cygames lo pide, se retiran. Este es un proyecto de fans, sin fines de lucro y sin relación con ninguna de las dos.
 
 ## Licencia
 
 El código propio de este repositorio está bajo licencia MIT (ver `LICENSE`). Los parches sobre nfsu2-sw se publican
-con permiso de su autor y siguen sujetos a sus condiciones. La licencia no cubre nada de EA ni de Cygames.
+con permiso de su autor y siguen sujetos a sus condiciones. La licencia no cubre nada de EA ni de Cygames (incluidos los modelos de `Modelos/`).

@@ -23,4 +23,5 @@ SOFTWARE.
 This license covers only the original code in this repository. It does not
 cover nfsu2-sw (patches/nfsu2-sw-uma.patch modifies it and is published with
 its author's permission), nor any Electronic Arts or Cygames material, none of
-which is included here.
+which is included here, except the Uma Musume models in Modelos/,
+which belong to Cygames and are not covered by this license.

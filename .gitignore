@@ -1,9 +1,8 @@
-# Nada del juego ni de Uma Musume entra al repo
+# Nada del juego entra al repo (los modelos de las Umas sí, en Modelos/)
 nfsu2x/
 gen/
 backup_orig/
 extracted/
-Modelos/
 Modelos_Opt/
 sound assets/
 uma_anim_pkg/
@@ -14,7 +13,6 @@ build_switch_vk/
 *.bin
 *.xbe
 *.LZC
-*.glb
 *.anim
 *.wav
 *.mp3
