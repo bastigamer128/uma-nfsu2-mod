@@ -1,20 +1,20 @@
-# Copia a la SD (Hekate UMS, F:) solo lo de Vulkan: nfsu2x-vulkan.nro, uma_tex\*.utex/.ulog y ZZDATA2-5.
-# NO toca nfsu2x.nro (OpenGL congelado de respaldo desde 2026-12-08).
-#   powershell -File "NFS uma\deploy_vk.ps1"          (NRO + texturas)
-#   powershell -File "NFS uma\deploy_vk.ps1" -Data    (+ ZZDATA2-5, ~1 GB)
-param([switch]$Data)
+# Copies the Vulkan build to the SD (Hekate UMS, F:): nfsu2x-vulkan.nro, uma_tex\*.utex/.ulog, uma_sfx\*.wav and ZZDATA2-6.
+#   powershell -File deploy_vk.ps1          (NRO + textures + voices)
+#   powershell -File deploy_vk.ps1 -Data    (+ ZZDATA2-6, ~1 GB)
+param([switch]$Data, [string]$Drive = "F:")
 $root = $PSScriptRoot
-$dst = "F:\switch\nfsu2x"
-if (-not (Test-Path $dst)) { Write-Error "No encuentro $dst (monta la SD con Hekate UMS)"; exit 1 }
+$dst = "$Drive\switch\nfsu2x"
+if (-not (Test-Path $dst)) { Write-Error "$dst not found (mount the SD with Hekate UMS)"; exit 1 }
 Copy-Item (Join-Path $root "build_switch_vk\nfsu2_recomp.nro") (Join-Path $dst "nfsu2x-vulkan.nro") -Force
 New-Item -ItemType Directory -Force (Join-Path $dst "uma_tex") | Out-Null
 Copy-Item (Join-Path $root "nfsu2x\uma_tex\*") (Join-Path $dst "uma_tex") -Force
+New-Item -ItemType Directory -Force (Join-Path $dst "uma_sfx") | Out-Null
+Copy-Item (Join-Path $root "nfsu2x\uma_sfx\*.wav") (Join-Path $dst "uma_sfx") -Force
 if ($Data) {
-    foreach ($zz in "ZZDATA2.BIN", "ZZDATA3.BIN", "ZZDATA4.BIN", "ZZDATA5.BIN") {
-        Write-Host "copiando $zz ..."
+    foreach ($zz in "ZZDATA2.BIN", "ZZDATA3.BIN", "ZZDATA4.BIN", "ZZDATA5.BIN", "ZZDATA6.BIN") {
+        Write-Host "copying $zz ..."
         Copy-Item (Join-Path $root "nfsu2x\game\NFSUNDER\$zz") (Join-Path $dst "game\NFSUNDER\$zz") -Force
     }
 }
 Get-Item (Join-Path $dst "nfsu2x-vulkan.nro") | Select-Object Name, Length, LastWriteTime
-if ($Data) { Get-Item (Join-Path $dst "game\NFSUNDER\ZZDATA[2-5].BIN") | Select-Object Name, Length, LastWriteTime }
-Write-Host "Listo. Expulsa F: de forma segura."
+Write-Host "Done. Eject $Drive safely."

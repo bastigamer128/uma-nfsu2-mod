@@ -1,136 +1,174 @@
-# Uma Musume en NFS Underground 2 (Nintendo Switch)
+<div align="center">
 
-Mod para el port nativo de **Need for Speed: Underground 2** (Xbox original, NTSC-U) a Nintendo Switch
-de [nfsu2-sw](https://github.com/antoxa2584x/nfsu2-sw). Cambia los autos por **caballos-chica de Uma Musume**
-que corren de verdad: animación de trote y carrera según la velocidad, galope y voces, cel shading,
-HUD estilo Uma Musume (panel PACE, FINAL SPURT), vuelta de victoria y física de "corredora".
+# Uma Musume × Need for Speed: Underground 2
+
+### A Uma Musume mod for the native Nintendo Switch port of NFS Underground 2
+
+Every car becomes a horse girl who actually **runs**: trotting and sprinting driven by real speed,
+hoofbeats and voice lines, cel shading, a Uma Musume style HUD, **FINAL SPURT** and a victory lap.
+
+![Switch](https://img.shields.io/badge/Nintendo%20Switch-homebrew-E60012?logo=nintendoswitch&logoColor=white)
+![Vulkan](https://img.shields.io/badge/Vulkan-NVK-AC162C?logo=vulkan&logoColor=white)
+![Umas](https://img.shields.io/badge/Umas-14-ff6fb5)
+
+<img src="docs/screenshots/race.gif" alt="Umas racing through Bayview" width="720">
+
+</div>
+
+---
 
 > [!IMPORTANT]
-> **Este repositorio no trae ningún archivo del juego.** Necesitas tu propia copia del disco de Xbox
-> (extraída). Aquí hay código, scripts, parches y los modelos 3D de las Umas (`Modelos/`). Las voces no
-> están incluidas.
+> **No game files are included.** You need your own copy of the Xbox disc (extracted). This repo has
+> code, scripts, patches and the Uma 3D models (`Modelos/`). Voice lines are not included.
 
-## Umas incluidas
+## 📸 Screenshots
 
-| # | Uma | Auto que reemplaza |
+| | |
+|---|---|
+| ![Race start](docs/screenshots/race_start.jpg) | ![The pack](docs/screenshots/race_pack.jpg) |
+| **Race start**: the Umas wait on the grid and break into a run at the green light | **The pack**: each rival runs with her own speed and stride |
+| ![FINAL SPURT](docs/screenshots/final_spurt.jpg) | ![Sprint](docs/screenshots/spurt_run.jpg) |
+| **FINAL SPURT** cut-in (fill the gauge, press R3) | Speed lines and the PACE panel while sprinting |
+| ![Gold Ship in the garage](docs/screenshots/garage_goldship.jpg) | ![Kitasan Black in the garage](docs/screenshots/garage_kitasan.jpg) |
+| **Car select** with each Uma's name and portrait | Idle animation in the garage |
+
+## ✨ Features
+
+- 🏃 **Running animation** baked per Uma: idle, trot and sprint, blended by the real speed of each runner
+  (stopped = idle, slow = trot, fast = sprint), with swinging arms, hair, tail and clothes
+- 🔊 **Hoofbeats in step with her stride** and voice lines (greeting, while running, FINAL SPURT, victory)
+- 🎨 **Cel shading** with a custom Vulkan shader and outlines
+- 📊 **Uma Musume style HUD**: PACE panel, running style (Front Runner, Pace Chaser, Late Surger,
+  End Closer), round portrait, standings with the Umas' names
+- ⚡ **FINAL SPURT**: a gauge that fills while running (faster when overtaking or near other Umas);
+  press **R3** for a 5 second burst with a cut-in
+- 🏆 **Victory lap** when you win: she trots on, waving, while the camera films her from the front
+- 🕹️ **Runner physics**: small hitbox, no drifting, bounces off other Umas with a *boing*;
+  the right stick orbits the camera around her
+- 🥕 Carrots instead of crash sparks; no tyre smoke, skid marks, wheels or headlights
+- 👥 Quick Race with up to 5 rivals, picked from the other Umas without repeats
+- 🚩 Tazuna Hayakawa replaces the flag girl
+
+## 🐴 The Umas
+
+| # | Uma | Replaces |
 |---|---|---|
 | 0 | Haru Urara | Mazda Miata |
 | 1 | Agnes Tachyon | Ford Focus |
 | 2 | Gold Ship | Nissan 240SX |
 | 3 | Tokai Teio | Honda Civic |
-| 4 | Maruzensky (verano) | Nissan Skyline |
+| 4 | Maruzensky (summer) | Nissan Skyline |
 | 5 | Silence Suzuka | Toyota Supra |
 | 6 | Sakura Bakushin O | Toyota Celica |
 | 7 | Kitasan Black | VW Golf |
 | 8 | T.M. Opera O | Nissan 350Z |
 | 9 | Meisho Doto | Mitsubishi Eclipse |
-| 10 | Maruzensky (carrera) | Mazda RX-8 |
+| 10 | Maruzensky (racing outfit) | Mazda RX-8 |
 | 11 | Rice Shower | Infiniti G35 |
 | 12 | Matikanefukukitaru | Toyota Corolla |
 | 13 | Matikanetannhauser | Nissan Sentra |
 
-Además, Tazuna Hayakawa reemplaza a la chica de la bandera.
-
-## Qué hay en el repo
+## 📁 What's in the repo
 
 ```
-patches/nfsu2-sw-uma.patch   cambios al port (motor del mod: animación, render Vulkan/GL, audio, HUD, física)
-                             contra nfsu2-sw commit d3bbc30
-patches/gen_manual.patch     ganchos en el C generado desde tu default.xbe (gen/recomp_*.c)
-Modelos/*.glb                modelos 3D de las 14 Umas y de Tazuna (de Cygames, ver Créditos)
-umas/<id>.json               una ficha por Uma: auto, piezas, textura, hitbox, cámara, física, voces
-uma_build.py                 pipeline: audio, bake, patch, tex, logo, gen, build, deploy
-uma_pipeline/                scripts (Blender y Python) que usa uma_build.py
-build_uma_car.py             utilidades: lector GLB, DXT1, JDLZ, chunks de NFSU2
-build_switch_vk_win.sh       compila el NRO Vulkan con devkitPro (MSYS2 en Windows)
-deploy_vk.ps1                copia el NRO y los datos a la SD (F:)
+patches/nfsu2-sw-uma.patch   changes to the port (the mod's engine: animation, Vulkan/GL rendering,
+                             audio, HUD, physics), against nfsu2-sw commit d3bbc30
+patches/gen_manual.patch     hooks in the C lifted from your default.xbe (gen/recomp_*.c)
+Modelos/*.glb                3D models of the 14 Umas and Tazuna (Cygames, see Credits)
+umas/<id>.json               one config per Uma: car, parts, texture, hitbox, camera, physics, voices
+uma_build.py                 the pipeline: audio, bake, patch, tex, logo, gen, build, deploy
+uma_pipeline/                Blender and Python scripts used by uma_build.py
+build_uma_car.py             helpers: GLB reader, DXT1, JDLZ, NFSU2 chunks
+build_switch_vk_win.sh       builds the Vulkan NRO with devkitPro (MSYS2 on Windows)
+deploy_vk.ps1                copies the NRO and data to the SD (F:)
+docs/screenshots/            the pictures above
 ```
 
-## Requisitos
+## 🧰 Requirements
 
-* Tu copia de **NFS Underground 2 de Xbox (NTSC-U)**, extraída (`default.xbe`, `NFSUNDER\`, ...).
-* Una Switch con CFW (el port se abre con *title takeover*: mantén **R** al abrir un juego).
-* Windows 10/11 con:
-  * [devkitPro](https://devkitpro.org/) (devkitA64, switch-sdl2, switch-mesa) con su MSYS2.
-  * Toolchain Vulkan para Switch: NVK SDK y glslang compilados para Switch (ver `VULKAN_NOTES.md` de nfsu2-sw).
-  * Python 3 con `Pillow`, `numpy` y `capstone`.
-  * Blender 4.3 (variable de entorno `BLENDER` con la ruta a `blender.exe`).
-  * ffmpeg en el PATH.
-* Las **voces** de cada Uma (`sound assets\`, rutas en `umas\<id>.json`, clave `voices`), un sonido de galope
-  y la animación `uma_anim_pkg\Umamusume_Running anim.anim`. No se distribuyen aquí. Los modelos `.glb` ya vienen
-  en `Modelos\`.
+* Your own copy of **NFS Underground 2 for the original Xbox (NTSC-U)**, extracted (`default.xbe`, `NFSUNDER\`, ...).
+* A Switch with CFW. The port runs with **title takeover**: hold **R** while launching any game.
+* Windows 10/11 with:
+  * [devkitPro](https://devkitpro.org/) (devkitA64, switch-sdl2, switch-mesa) and its MSYS2.
+  * The Vulkan toolchain for Switch: NVK SDK and glslang built for Switch (see `VULKAN_NOTES.md` in nfsu2-sw).
+  * Python 3 with `Pillow`, `numpy` and `capstone`.
+  * Blender 4.3 (set the `BLENDER` environment variable to `blender.exe`).
+  * ffmpeg on the PATH.
+* The **voice lines** of each Uma (`sound assets\`, paths in `umas\<id>.json`, key `voices`), a gallop sound
+  and the animation `uma_anim_pkg\Umamusume_Running anim.anim`. They are not included.
 
-## Instalación (manual, por ahora)
+## 🔧 Installation (manual for now)
 
-Se está preparando un instalador que haga todo esto solo. Mientras tanto:
+An installer that does all of this for you is in the works. Until then:
 
-1. **Port.** Clona nfsu2-sw al lado de este repo, en una carpeta llamada `nfsu2-sw`, y aplica el parche:
+1. **Port.** Clone nfsu2-sw next to this repo, in a folder named `nfsu2-sw`, and apply the patch:
    ```
    git clone https://github.com/antoxa2584x/nfsu2-sw.git
    cd nfsu2-sw
    git checkout d3bbc30
    git apply ../uma-nfsu2-mod/patches/nfsu2-sw-uma.patch
    ```
-   (Otra ubicación: variable `NFSU2_SW_DIR`.)
-2. **Juego.** Copia el disco extraído a `nfsu2x\game\` dentro de este repo. Guarda una copia de los originales
-   `ZDIR.BIN` en `backup_orig\` y `ZDIR.BIN` + `ZZDATA2..6.BIN` en `backup_orig\pristine\`: el pipeline lee los
-   autos de ahí y nunca toca `ZDIR.BIN` ni `GLOBALB.LZC`.
-3. **C generado.** Traduce tu `default.xbe` a C en `gen\` con el kit del port (`tools/regen.sh` de nfsu2-sw, con
-   `NFSU2_XBE` y `NFSU2_GEN_DIR`), y aplica los ganchos del mod desde la raíz de este repo:
+   (Elsewhere: set `NFSU2_SW_DIR`.)
+2. **Game.** Copy the extracted disc to `nfsu2x\game\` inside this repo. Keep a copy of the original
+   `ZDIR.BIN` in `backup_orig\`, and of `ZDIR.BIN` + `ZZDATA2..6.BIN` in `backup_orig\pristine\`: the pipeline
+   reads the cars from there and never touches `ZDIR.BIN` or `GLOBALB.LZC`.
+3. **Lifted C.** Lift your `default.xbe` to C into `gen\` with the port's toolkit (nfsu2-sw `tools/regen.sh`,
+   with `NFSU2_XBE` and `NFSU2_GEN_DIR`), then apply the mod's hooks from the root of this repo:
    ```
    git apply --ignore-whitespace patches/gen_manual.patch
    ```
-4. **Umas.** Con las voces y la animación en su sitio:
+4. **Umas.** With the voices and the animation in place:
    ```
    python uma_build.py --all --steps audio,bake,patch,tex,logo,gen
+   blender -b --python uma_pipeline/tazuna_npc_blender.py
    python uma_pipeline/tazuna_npc.py
    ```
-   Esto parchea las copias de `ZZDATA2..6.BIN` de `nfsu2x\game\NFSUNDER\`, escribe las texturas HD en
-   `nfsu2x\uma_tex\` y genera las tablas en C (`uma_table.h`, `uma_frames_*.h`, `uma_hud_atlas.h`) dentro de nfsu2-sw.
-   (Tazuna necesita antes `blender -b --python uma_pipeline/tazuna_npc_blender.py`.)
-5. **Compilar** (MSYS2 de devkitPro, desde la raíz de este repo):
+   This patches the copies of `ZZDATA2..6.BIN` in `nfsu2x\game\NFSUNDER\`, writes the HD textures to
+   `nfsu2x\uma_tex\` and generates the C tables (`uma_table.h`, `uma_frames_*.h`, `uma_hud_atlas.h`) inside nfsu2-sw.
+5. **Build** (devkitPro's MSYS2, from the root of this repo):
    ```
    ./build_switch_vk_win.sh
    ```
-   Sale `build_switch_vk\nfsu2_recomp.nro`. Toolchain Vulkan en otra carpeta: variable `TOOLCHAIN_VK`.
-6. **SD.** Con la SD montada como `F:` (por ejemplo con Hekate UMS):
+   The result is `build_switch_vk\nfsu2_recomp.nro`. Vulkan toolchain elsewhere: set `TOOLCHAIN_VK`.
+6. **SD.** With the SD mounted as `F:` (for example with Hekate UMS):
    ```
    powershell -File deploy_vk.ps1 -Data
    ```
-   Copia `nfsu2x-vulkan.nro`, `uma_tex\` y `ZZDATA2..5.BIN`. Copia también las voces (`nfsu2x\uma_sfx\*.wav`
-   a `sdmc:/switch/nfsu2x/uma_sfx/`) y `ZZDATA6.BIN` si hiciste a Tazuna. Expulsa la SD de forma segura.
+   It copies `nfsu2x-vulkan.nro`, `uma_tex\`, `uma_sfx\` and `ZZDATA2..6.BIN` to `sdmc:/switch/nfsu2x/`.
+   Eject the SD safely.
 
-## Opciones
+## ⚙️ Options
 
-Se ajustan en `sdmc:/switch/nfsu2x/nfsu2x_env.txt` (una línea `CLAVE=valor`). Algunas:
+Set in `sdmc:/switch/nfsu2x/nfsu2x_env.txt` (one `KEY=value` per line). Some of them:
 
-| Clave | Efecto |
+| Key | Effect |
 |---|---|
-| `NFSU2_UMA_HUD=0` | HUD original del juego |
-| `NFSU2_UMA_STYLE=0` | sin el shader cel de las Umas |
-| `NFSU2_UMA_VICTORY=0` | sin vuelta de victoria |
-| `NFSU2_UMA_ULT=0` | sin FINAL SPURT (R3) |
-| `NFSU2_UMA_CONTROL=0` / `NFSU2_UMA_STEER=0` | física y dirección originales |
-| `NFSU2_UMA_ORBIT=0` | el stick derecho no gira la cámara |
-| `NFSU2_UMA_BOING=0` | sin sonido de rebote en los choques |
-| `NFSU2_UMA_CARROTS=<%>` | cuántas zanahorias salen en los choques (def. 30) |
+| `NFSU2_UMA_HUD=0` | the game's original HUD |
+| `NFSU2_UMA_STYLE=0` | no cel shader on the Umas |
+| `NFSU2_UMA_VICTORY=0` | no victory lap |
+| `NFSU2_UMA_ULT=0` | no FINAL SPURT (R3) |
+| `NFSU2_UMA_CONTROL=0` / `NFSU2_UMA_STEER=0` | original physics and steering |
+| `NFSU2_UMA_ORBIT=0` | the right stick doesn't orbit the camera |
+| `NFSU2_UMA_BOING=0` | no bounce sound on collisions |
+| `NFSU2_UMA_CARROTS=<%>` | how many carrots a crash throws (default 30) |
 
-## Problemas conocidos
+## 🐞 Known issues
 
-* T.M. Opera O sale incompleta en la vista previa del menú de Quick Race.
-* Probado solo con el NRO Vulkan; la versión OpenGL quedó sin mantener.
+* T.M. Opera O shows up incomplete in the Quick Race menu preview.
+* Only tested with the Vulkan NRO; the OpenGL build is no longer maintained.
 
-## Créditos
+## 🙏 Credits
 
-* **Anton** ([antoxa2584x](https://github.com/antoxa2584x)): autor de [nfsu2-sw](https://github.com/antoxa2584x/nfsu2-sw),
-  el port nativo de NFSU2 a Switch sobre el que corre este mod. Gracias por permitir publicarlo.
-* [xboxrecomp](https://github.com/sp00nznet/xboxrecomp): el kit de recompilación estática que usa el port.
-* **Basti** ([bastigamer128](https://github.com/bastigamer128)): el mod.
-* *Need for Speed: Underground 2* es de Electronic Arts. *Uma Musume Pretty Derby* y sus personajes, modelos y voces
-  son de Cygames. Los modelos de `Modelos/` son de Cygames y se incluyen solo para este mod de fans; si
-  Cygames lo pide, se retiran. Este es un proyecto de fans, sin fines de lucro y sin relación con ninguna de las dos.
+* **Anton** ([antoxa2584x](https://github.com/antoxa2584x)): author of [nfsu2-sw](https://github.com/antoxa2584x/nfsu2-sw),
+  the native NFSU2 port to Switch this mod runs on. Thanks for allowing it to be published.
+* [xboxrecomp](https://github.com/sp00nznet/xboxrecomp): the static recompilation toolkit the port is built with.
+* **Basti** ([bastigamer128](https://github.com/bastigamer128)): the mod.
+* *Need for Speed: Underground 2* belongs to Electronic Arts. *Uma Musume Pretty Derby* and its characters, models
+  and voices belong to Cygames. The models in `Modelos/` are Cygames' and are included only for this fan mod;
+  they will be removed if Cygames asks. This is a non-commercial fan project, not affiliated with either company.
 
-## Licencia
+## 📄 License
 
-El código propio de este repositorio está bajo licencia MIT (ver `LICENSE`). Los parches sobre nfsu2-sw se publican
-con permiso de su autor y siguen sujetos a sus condiciones. La licencia no cubre nada de EA ni de Cygames (incluidos los modelos de `Modelos/`).
+The original code in this repository is under the MIT license (see `LICENSE`). The patches to nfsu2-sw are
+published with the permission of nfsu2-sw's author and remain under its terms. The license covers nothing from EA or Cygames
+(including the models in `Modelos/`).
