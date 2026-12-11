@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,7 @@ PER_UMA = {"audio", "bake", "patch", "tex"}
 
 def step_audio(cfg):
     for kind, v in cfg.get("voices", {}).items():
+        os.makedirs(SFX_DIR, exist_ok=True)
         wav = os.path.join(SFX_DIR, v["wav"])
         if os.path.exists(wav):
             continue
@@ -51,7 +53,11 @@ def step_audio(cfg):
         subprocess.run(cmd, check=True, capture_output=True)
     gallop = os.path.join(SFX_DIR, "gallop.wav")
     if not os.path.exists(gallop):
-        print("  WARNING: uma_sfx\\gallop.wav is missing (shared by every Uma)")
+        src = os.path.join(NFS, "sound assets", "gallop.wav")
+        if os.path.exists(src):
+            shutil.copyfile(src, gallop)
+        else:
+            print("  WARNING: uma_sfx\\gallop.wav is missing (shared by every Uma)")
 
 
 def step_bake(cfg):

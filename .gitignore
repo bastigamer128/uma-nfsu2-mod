@@ -1,11 +1,9 @@
-# No game files in the repo (the Uma models are, in Modelos/)
+# No game files in the repo (the Uma models, voices and animation are: Modelos/, sound assets/, uma_anim_pkg/)
 nfsu2x/
 gen/
 backup_orig/
 extracted/
 Modelos_Opt/
-sound assets/
-uma_anim_pkg/
 fx_src/
 build_switch/
 build_switch_vk/
@@ -13,9 +11,7 @@ build_switch_vk/
 *.bin
 *.xbe
 *.LZC
-*.anim
 *.wav
-*.mp3
 *.utex
 *.ulog
 *.rgba
@@ -23,3 +19,4 @@ build_switch_vk/
 __pycache__/
 *.pyc
 *.log
+!sound assets/gallop.wav

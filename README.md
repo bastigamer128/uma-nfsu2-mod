@@ -19,7 +19,8 @@ hoofbeats and voice lines, cel shading, a Uma Musume style HUD, **FINAL SPURT** 
 
 > [!IMPORTANT]
 > **No game files are included.** You need your own copy of the Xbox disc (extracted). This repo has
-> code, scripts, patches and the Uma 3D models (`Modelos/`). Voice lines are not included.
+> code, scripts, patches and the Uma assets: 3D models (`Modelos/`), voice lines and hoofbeats
+> (`sound assets/`) and the running animation (`uma_anim_pkg/`).
 
 ## 📸 Screenshots
 
@@ -75,6 +76,8 @@ patches/nfsu2-sw-uma.patch   changes to the port (the mod's engine: animation, V
                              audio, HUD, physics), against nfsu2-sw commit d3bbc30
 patches/gen_manual.patch     hooks in the C lifted from your default.xbe (gen/recomp_*.c)
 Modelos/*.glb                3D models of the 14 Umas and Tazuna (Cygames, see Credits)
+sound assets/                voice lines of each Uma (Cygames) and the gallop sound
+uma_anim_pkg/                the Uma Musume running animation (Unity clip) the bake starts from
 umas/<id>.json               one config per Uma: car, parts, texture, hitbox, camera, physics, voices
 uma_build.py                 the pipeline: audio, bake, patch, tex, logo, gen, build, deploy
 uma_pipeline/                Blender and Python scripts used by uma_build.py
@@ -94,8 +97,6 @@ docs/screenshots/            the pictures above
   * Python 3 with `Pillow`, `numpy` and `capstone`.
   * Blender 4.3 (set the `BLENDER` environment variable to `blender.exe`).
   * ffmpeg on the PATH.
-* The **voice lines** of each Uma (`sound assets\`, paths in `umas\<id>.json`, key `voices`), a gallop sound
-  and the animation `uma_anim_pkg\Umamusume_Running anim.anim`. They are not included.
 
 ## 🔧 Installation (manual for now)
 
@@ -117,7 +118,7 @@ An installer that does all of this for you is in the works. Until then:
    ```
    git apply --ignore-whitespace patches/gen_manual.patch
    ```
-4. **Umas.** With the voices and the animation in place:
+4. **Umas.** Everything they need is already in the repo:
    ```
    python uma_build.py --all --steps audio,bake,patch,tex,logo,gen
    blender -b --python uma_pipeline/tazuna_npc_blender.py
@@ -163,12 +164,12 @@ Set in `sdmc:/switch/nfsu2x/nfsu2x_env.txt` (one `KEY=value` per line). Some of 
   the native NFSU2 port to Switch this mod runs on. Thanks for allowing it to be published.
 * [xboxrecomp](https://github.com/sp00nznet/xboxrecomp): the static recompilation toolkit the port is built with.
 * **Basti** ([bastigamer128](https://github.com/bastigamer128)): the mod.
-* *Need for Speed: Underground 2* belongs to Electronic Arts. *Uma Musume Pretty Derby* and its characters, models
-  and voices belong to Cygames. The models in `Modelos/` are Cygames' and are included only for this fan mod;
-  they will be removed if Cygames asks. This is a non-commercial fan project, not affiliated with either company.
+* *Need for Speed: Underground 2* belongs to Electronic Arts. *Uma Musume Pretty Derby* and its characters, models,
+  voices and animation belong to Cygames. The files in `Modelos/`, `sound assets/` and `uma_anim_pkg/` are
+  included only for this fan mod; they will be removed if Cygames asks. This is a non-commercial fan project, not affiliated with either company.
 
 ## 📄 License
 
 The original code in this repository is under the MIT license (see `LICENSE`). The patches to nfsu2-sw are
 published with the permission of nfsu2-sw's author and remain under its terms. The license covers nothing from EA or Cygames
-(including the models in `Modelos/`).
+(including the files in `Modelos/`, `sound assets/` and `uma_anim_pkg/`).
