@@ -1,0 +1,841 @@
+diff --git a/gen/recomp_0000.c b/gen/recomp_0000.c
+index 9c190c9..69da46a 100644
+--- a/gen/recomp_0000.c
++++ b/gen/recomp_0000.c
+@@ -18464,6 +18464,7 @@ loc_00016D16: ;
+ 
+ loc_00016D27: ;
+     eax = MEM32(ecx + 0x2A8);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 4); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), fp_st1()); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp st(1) */
+diff --git a/gen/recomp_0001.c b/gen/recomp_0001.c
+index fa38279..e5721f2 100644
+--- a/gen/recomp_0001.c
++++ b/gen/recomp_0001.c
+@@ -5313,6 +5313,7 @@ loc_00019E8D: ;
+ 
+ loc_00019E96: ;
+     esi = MEM32(esi + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(esi, 5); }
+     fp_push(MEMF(esi + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x33FD60)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x33fd60] */
+@@ -10737,9 +10738,11 @@ loc_0001B9A5: ;
+ loc_0001B9B9: ;
+     _fa = (uint32_t)(LO8(ebx)) & 0xFFu; _fb = (uint32_t)(0) & 0xFFu;
+     _fas = (int32_t)(int8_t)(_fa); _fbs = (int32_t)(int8_t)(_fb); /* cmp LO8(ebx), 0 (8-bit) */
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(esi, 6); }
+     fp_push(MEMF(esi + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     MEM32(ebp + -4) = 0xC1200000u;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 7); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     MEM32(ebp + -8) = 0x41200000;
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -22867,6 +22870,7 @@ loc_0001F52D: ;
+ 
+ loc_0001F532: ;
+     eax = MEM32(esi + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 8); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     PUSH32(esp, ecx);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+diff --git a/gen/recomp_0003.c b/gen/recomp_0003.c
+index 6a42161..ae389d3 100644
+--- a/gen/recomp_0003.c
++++ b/gen/recomp_0003.c
+@@ -5993,6 +5993,7 @@ loc_0002CDCB: ;
+ 
+ loc_0002CDD0: ;
+     edx = MEM32(esi + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 9); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     PUSH32(esp, ecx);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -6115,6 +6116,7 @@ loc_0002CE8C: ;
+ 
+ loc_0002CE92: ;
+     eax = MEM32(esi + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 10); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     ecx = MEM32(ebp + -8);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+diff --git a/gen/recomp_0008.c b/gen/recomp_0008.c
+index 589b94f..0502597 100644
+--- a/gen/recomp_0008.c
++++ b/gen/recomp_0008.c
+@@ -6350,6 +6350,7 @@ loc_0006928A: ;
+     eax = MEM32(ecx + 0x180);
+     eax = MEM32(eax + 0x44);
+     eax = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 11); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x346814)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x346814] */
+@@ -9606,6 +9607,7 @@ loc_0006A5D0: ;
+     PUSH32(esp, esi);
+     esi = MEM32(ecx + 0x68);
+     eax = MEM32(esi + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 12); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x341764)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x341764] */
+@@ -11573,6 +11575,7 @@ loc_0006B1AE: ;
+ loc_0006B1B3: ;
+     ecx = MEM32(esi + 0x68);
+     edx = MEM32(ecx + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 13); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x343670)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x343670] */
+diff --git a/gen/recomp_0009.c b/gen/recomp_0009.c
+index eddd664..9d14d73 100644
+--- a/gen/recomp_0009.c
++++ b/gen/recomp_0009.c
+@@ -2957,6 +2957,7 @@ loc_0006E8C6: ;
+     MEM32(ecx + 0x30) = eax;
+     eax = MEM32(esi + 0x44);
+     ecx = MEM32(eax + 0x30);
++    { extern void uma_speed_report(uint32_t obj, int src); uma_speed_report(ecx, 1); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     PUSH32(esp, 0x0006E8E0u); recomp_fp_top_st(g_fp_top); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_ebx(g_ebx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x002A68ECu, sub_002A68EC); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_edx = recomp_leaf_ld_edx(); g_ebx = recomp_leaf_ld_ebx(); g_esi = recomp_leaf_ld_esi(); g_edi = recomp_leaf_ld_edi(); g_esp = recomp_leaf_ld_esp(); g_fp_top = recomp_fp_top_ld(); /* call 0x002A68EC */
+@@ -14157,6 +14158,7 @@ loc_00071D7D: ;
+ loc_00071D82: ;
+     edx = MEM32(ebx + 4);
+     eax = MEM32(edx + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 14); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x3443F0)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x3443f0] */
+diff --git a/gen/recomp_0010.c b/gen/recomp_0010.c
+index 760b4aa..83d392d 100644
+--- a/gen/recomp_0010.c
++++ b/gen/recomp_0010.c
+@@ -12086,8 +12086,10 @@ loc_00077E56: ;
+     if (CMP_NE(_fa, _fb)) goto loc_00077E87; /* jne: not equal / not zero */
+ 
+ loc_00077E5E: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 15); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 16); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), fp_st1()); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); fp_pop(); /* fcompp  */
+@@ -12110,8 +12112,10 @@ loc_00077E8C: ;
+     goto loc_00077EC6;
+ 
+ loc_00077E94: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 17); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 18); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), fp_st1()); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); fp_pop(); /* fcompp  */
+@@ -12132,6 +12136,7 @@ loc_00077EC0: ;
+ 
+ loc_00077EC6: ;
+     ecx = MEM32(esi + 0x118);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 19); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     MEMF(esi + 0x11C) = (float)fp_top(); fp_pop(); /* fstp */
+@@ -28075,6 +28080,7 @@ loc_0007E320: ;
+     PUSH32(esp, edi);
+     edi = MEM32(esi + 0x44);
+     eax = MEM32(edi + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 20); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_top() = fabs(fp_top()); /* fabs */
+@@ -28107,6 +28113,7 @@ loc_0007E361: ;
+ loc_0007E366: ;
+     MEM32(esi + 4) = eax;
+     ecx = MEM32(edi + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 21); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_top() = fabs(fp_top()); /* fabs */
+@@ -28137,6 +28144,7 @@ loc_0007E39A: ;
+ loc_0007E39F: ;
+     MEM32(esi + 8) = eax;
+     edx = MEM32(edi + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 22); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_top() = fabs(fp_top()); /* fabs */
+@@ -28167,6 +28175,7 @@ loc_0007E3D3: ;
+ loc_0007E3D8: ;
+     MEM32(esi + 0xC) = eax;
+     eax = MEM32(edi + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 23); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_top() = fabs(fp_top()); /* fabs */
+@@ -28616,6 +28625,7 @@ loc_0007E651: ;
+ loc_0007E664: ;
+     eax = MEM32(esi + 0x68);
+     ecx = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 24); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x346814)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x346814] */
+@@ -28681,6 +28691,7 @@ loc_0007E6E8: ;
+ loc_0007E6FA: ;
+     eax = MEM32(esi + 0x68);
+     ecx = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 25); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x344428)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x344428] */
+diff --git a/gen/recomp_0011.c b/gen/recomp_0011.c
+index 72b176b..e77e01c 100644
+--- a/gen/recomp_0011.c
++++ b/gen/recomp_0011.c
+@@ -3864,6 +3864,7 @@ loc_00080C49: ;
+     eax = MEM32(edi + 0x44);
+     MEM32(edi + 4) = 1;
+     eax = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(eax, 26); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     PUSH32(esp, ebx);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -4501,6 +4502,7 @@ loc_00081031: ;
+     eax = MEM32(esi + 0x44);
+     fp_pop(); /* fstp st(0) */
+     ecx = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 27); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     ecx = 0x3E62C4;
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -5093,6 +5095,7 @@ loc_00081417: ;
+ loc_0008141E: ;
+     eax = MEM32(esi + 0x9C);
+     ecx = MEM32(eax + 0x30);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 28); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     ecx = 0x39613C;
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+diff --git a/gen/recomp_0012.c b/gen/recomp_0012.c
+index b704b28..dbf1f86 100644
+--- a/gen/recomp_0012.c
++++ b/gen/recomp_0012.c
+@@ -2378,6 +2378,8 @@ void sub_0008B220(void)
+     ebp = g_seh_ebp; /* fpo_leaf: inherit caller's frame */
+ 
+ loc_0008B220: ;
++    { extern volatile int g_uma_active_car;
++      if (g_uma_active_car) goto loc_0008B25D; }
+     eax = MEM32(0x391F80);
+     PUSH32(esp, eax);
+     PUSH32(esp, 0x0008B22Bu); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x0004DBD0u, sub_0004DBD0); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_esp = recomp_leaf_ld_esp(); /* call 0x0004DBD0 */
+diff --git a/gen/recomp_0014.c b/gen/recomp_0014.c
+index c71762f..55925ff 100644
+--- a/gen/recomp_0014.c
++++ b/gen/recomp_0014.c
+@@ -4253,6 +4253,7 @@ loc_000A38A0: ;
+     _fb = (uint32_t)(0x10) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* add source, before the write */
+     eax = eax + 0x10;
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
++    { extern volatile int g_uma_active_car; if (g_uma_active_car) eax = 0; }
+     PUSH32(esp, eax);
+     PUSH32(esp, 1);
+     PUSH32(esp, 0x000A38B0u); recomp_leaf_st_eax(g_eax); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x002EA120u, sub_002EA120); g_eax = recomp_leaf_ld_eax(); g_esp = recomp_leaf_ld_esp(); /* call 0x002EA120 */
+@@ -4374,6 +4375,7 @@ loc_000A3962: ;
+     _fb = (uint32_t)(0x10) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* add source, before the write */
+     eax = eax + 0x10;
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
++    { extern volatile int g_uma_active_car; if (g_uma_active_car) eax = 0; }
+     PUSH32(esp, eax);
+     PUSH32(esp, 2);
+     PUSH32(esp, 0x000A3972u); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x002EA120u, sub_002EA120); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_edx = recomp_leaf_ld_edx(); g_esi = recomp_leaf_ld_esi(); g_esp = recomp_leaf_ld_esp(); /* call 0x002EA120 */
+@@ -4454,6 +4456,7 @@ loc_000A39D3: ;
+     _fb = (uint32_t)(0x10) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* add source, before the write */
+     eax = eax + 0x10;
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
++    { extern volatile int g_uma_active_car; if (g_uma_active_car) eax = 0; }
+     PUSH32(esp, eax);
+     PUSH32(esp, 2);
+     PUSH32(esp, 0x000A39E3u); recomp_leaf_st_eax(g_eax); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x002EA120u, sub_002EA120); g_eax = recomp_leaf_ld_eax(); g_esp = recomp_leaf_ld_esp(); /* call 0x002EA120 */
+@@ -14318,6 +14321,7 @@ loc_000A7DB3: ;
+     _fb = (uint32_t)(0xC) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* add source, before the write */
+     esp = esp + 0xC;
+     _fa = (uint32_t)(esp) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
++    { extern volatile int g_uma_active_car; if (g_uma_active_car) eax = 0; }
+     MEM32(ebp + -136) = eax;
+     goto loc_000A7DCE;
+ 
+@@ -25655,6 +25659,12 @@ void sub_000ACB30(void)
+     (void)_fa; (void)_fb; (void)_fas; (void)_fbs;
+ 
+ loc_000ACB30: ;
++    { extern int uma_skip_submit(uint32_t ret, uint32_t caller_ebp, uint32_t sp); /* UMA: no wheels/rims/brakes on Uma cars, LOD A */
++      if (uma_skip_submit(MEM32(esp), ebp, esp)) {
++        esp += 24; { recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_ebx(g_ebx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); return; } /* ret 20 */
++      } }
++    { extern void uma_submit_note(uint32_t ret, uint32_t caller_ebp, uint32_t mat2, uint32_t mat3); /* UMA: car instance + speed */
++      uma_submit_note(MEM32(esp), ebp, MEM32(esp + 8), MEM32(esp + 12)); }
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -28106,6 +28116,7 @@ loc_000AD8C0: ;
+     eax = MEM32(0x3EA6D8);
+     ecx = MEM32(eax + 4);
+     edx = MEM32(esi + 0x2C);
++    { extern void uma_draw_note(uint32_t entry); uma_draw_note(esi); } /* UMA: which car this entry is */
+     PUSH32(esp, ecx);
+     PUSH32(esp, edx);
+     MEM32(ebp + -12) = esi;
+diff --git a/gen/recomp_0019.c b/gen/recomp_0019.c
+index 16163ee..a7a7ec4 100644
+--- a/gen/recomp_0019.c
++++ b/gen/recomp_0019.c
+@@ -20227,6 +20227,7 @@ loc_000DEED3: ;
+     if ((_fa == 0)) goto loc_000DF7C0; /* je: equal / zero */
+ 
+ loc_000DEEEB: ;
++    { extern void uma_speed_report(uint32_t obj, int src); uma_speed_report(ebx, 2); }
+     SET_LO8(eax, MEM8(0x406CDA));
+     fp_push(MEMF(ebx + 0x430)); /* fld float */
+     _fa = (uint32_t)(LO8(eax)) & 0xFFu; _fb = (uint32_t)(1) & 0xFFu;
+@@ -28638,6 +28639,7 @@ loc_000E1B73: ;
+ loc_000E1B80: ;
+     edx = MEM32(ebp + 8);
+     eax = MEM32(edx + 4);
++    { extern void uma_speed_report(uint32_t obj, int src); uma_speed_report(eax, 3); }
+     fp_push(MEMF(eax + 0x430)); /* fld float */
+     SET_LO8(eax, MEM8(0x406CDA));
+     ebx = 1;
+diff --git a/gen/recomp_0031.c b/gen/recomp_0031.c
+index af99453..483a1a3 100644
+--- a/gen/recomp_0031.c
++++ b/gen/recomp_0031.c
+@@ -12220,6 +12220,7 @@ loc_00177D4B: ;
+ 
+ loc_00177D50: ;
+     edx = MEM32(esi);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edx, 29); }
+     fp_push(MEMF(edx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_push(MEMF(0x33FA8C)); /* fld float */
+diff --git a/gen/recomp_0036.c b/gen/recomp_0036.c
+index 325b42b..37cdc3a 100644
+--- a/gen/recomp_0036.c
++++ b/gen/recomp_0036.c
+@@ -9020,6 +9020,7 @@ loc_001AF58C: ;
+ 
+ loc_001AF5A2: ;
+     ecx = MEM32(esi + 0x5C);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 30); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x343EC4)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x343ec4] */
+diff --git a/gen/recomp_0039.c b/gen/recomp_0039.c
+index 71a15bb..36565fa 100644
+--- a/gen/recomp_0039.c
++++ b/gen/recomp_0039.c
+@@ -17775,6 +17775,7 @@ void sub_001DCFD0(void)
+     ebp = g_seh_ebp; /* fpo_leaf: inherit caller's frame */
+ 
+ loc_001DCFD0: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 31); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     eax = MEM32(ecx + 0x30);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+diff --git a/gen/recomp_0040.c b/gen/recomp_0040.c
+index f84ca49..eccebed 100644
+--- a/gen/recomp_0040.c
++++ b/gen/recomp_0040.c
+@@ -7,6 +7,24 @@
+ #include "recomp_funcs.h"
+ #include <math.h>
+ 
++static inline void uma_disable_miata_headlights(uint32_t esi) {
++    uint32_t ri = MEM32(esi + 0x10u);
++    uint32_t arr = MEM32(0x45AF88u);
++    if (ri >= 0x00010000u && ri < 0x03F00000u && arr >= 0x00010000u && arr < 0x03F00000u) {
++        uint32_t cid = MEM32(ri);
++        if (cid < 80u) {
++            uint32_t cti = arr + cid * 0x890u;
++            uint32_t w0 = MEM32(cti), w1 = MEM32(cti + 4u) & 0xFFFFu;
++            extern int uma_cti_model(uint32_t cti); (void)w0; (void)w1; /* recomp_manual.c */
++            if (uma_cti_model(cti) >= 0) { /* a car of umas/<id>.json (uma_table.h) */
++                extern volatile int g_uma_active_car;
++                MEM8(esi + 0x93Du) = 0;
++                g_uma_active_car = 1;
++            }
++        }
++    }
++}
++
+ /**
+  * sub_001E0DE0
+  * Original: 0x001E0DE0 - 0x001E0E02 (34 bytes, 16 insns)
+@@ -7423,6 +7441,7 @@ loc_001E42F7: ;
+ 
+ loc_001E42FA: ;
+     ecx = MEM32(ecx + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 32); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x343EC4)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x343ec4] */
+@@ -7523,6 +7542,7 @@ loc_001E4350: ;
+     PUSH32(esp, edi);
+     edi = ecx;
+     ecx = MEM32(edi + 4);
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(ecx, 33); }
+     fp_push(MEMF(ecx + 0x430)); /* fld float */
+     MEM32(ebp + -4) = eax;
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -10917,6 +10937,7 @@ loc_001E5855: ;
+     MEMF(edi + 0x9AC) = (float)fp_top(); fp_pop(); /* fstp */
+ 
+ loc_001E5867: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edi, 34); }
+     fp_push(MEMF(edi + 0x430)); /* fld float */
+     eax = 0; /* xor self */
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* xor result */
+@@ -11814,6 +11835,7 @@ loc_001E5FC6: ;
+     if (CMP_EQ(_fa, _fb)) goto loc_001E6015; /* je: equal / zero */
+ 
+ loc_001E5FCA: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edi, 35); }
+     fp_push(MEMF(edi + 0x430)); /* fld float */
+     eax = MEM32(edi + 0x30);
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+@@ -12053,6 +12075,7 @@ loc_001E619B: ;
+     if (TEST_Z(_fa, _fb)) goto loc_001E620C; /* je: equal / zero */
+ 
+ loc_001E61AD: ;
++    { extern void uma_speed_site(uint32_t obj, int site); uma_speed_site(edi, 36); }
+     fp_push(MEMF(edi + 0x430)); /* fld float */
+     fp_top() = fp_top() * MEMF(0x3408C8); /* fmul dword ptr [0x3408c8] */
+     fp_top() = fp_top() - MEMF(0x35DAC8); /* fsub dword ptr [0x35dac8] */
+@@ -12258,6 +12281,7 @@ loc_001E6317: ;
+     _fa = (uint32_t)(LO8(ecx)) & 0xFFu; _fb = (uint32_t)(0) & 0xFFu;
+     _fas = (int32_t)(int8_t)(_fa); _fbs = (int32_t)(int8_t)(_fb); /* cmp LO8(ecx), 0 (8-bit) */
+     MEM8(esi + 0x93D) = LO8(eax);
++    uma_disable_miata_headlights(esi);
+     if (CMP_EQ(_fa, _fb)) goto loc_001E6344; /* je: equal / zero */
+ 
+ loc_001E6321: ;
+@@ -12319,6 +12343,7 @@ loc_001E6358: ;
+ loc_001E635D: ;
+     MEM8(esi + 0x925) = 0;
+     MEM8(esi + 0x93D) = 1;
++    uma_disable_miata_headlights(esi);
+ 
+ loc_001E636B: ;
+     POP32(esp, esi);
+@@ -53370,6 +53395,7 @@ loc_001F4569: ;
+     MEM32(esi + 0x544) = eax;
+     SET_LO8(ecx, 1);
+     MEM8(esi + 0x93D) = LO8(ecx);
++    uma_disable_miata_headlights(esi);
+     MEM32(esi + 0x548) = eax;
+     MEM32(esi + 0x54C) = eax;
+     MEM8(esi + 0x998) = LO8(eax);
+@@ -53585,6 +53611,7 @@ loc_001F4569: ;
+     MEM32(esi + 0x544) = eax;
+     SET_LO8(ecx, 1);
+     MEM8(esi + 0x93D) = LO8(ecx);
++    uma_disable_miata_headlights(esi);
+     MEM32(esi + 0x548) = eax;
+     MEM32(esi + 0x54C) = eax;
+     MEM8(esi + 0x998) = LO8(eax);
+diff --git a/gen/recomp_0042.c b/gen/recomp_0042.c
+index 261d2fb..4c6d560 100644
+--- a/gen/recomp_0042.c
++++ b/gen/recomp_0042.c
+@@ -13092,6 +13092,7 @@ loc_0020BC50: ;
+     PUSH32(esp, 1);
+     PUSH32(esp, edx);
+     MEM32(ebp + -8) = esi;
++    { extern void uma_note_ri(uint32_t ri); uma_note_ri(esi); } /* UMA: car being drawn (sub_000ACB30 hook) */
+     PUSH32(esp, 0x0020BC8Au); recomp_fp_top_st(g_fp_top); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_ebx(g_ebx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x00042D50u, sub_00042D50); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_edx = recomp_leaf_ld_edx(); g_ebx = recomp_leaf_ld_ebx(); g_esi = recomp_leaf_ld_esi(); g_edi = recomp_leaf_ld_edi(); g_esp = recomp_leaf_ld_esp(); g_fp_top = recomp_fp_top_ld(); /* call 0x00042D50 */
+ 
+ loc_0020BC8A: ;
+@@ -13451,6 +13452,7 @@ loc_0020BF26: ;
+     MEM32(esi + 0x38) = ecx;
+ 
+ loc_0020BF37: ;
++    { extern void uma_note_pos(uint32_t ri, uint32_t mat); uma_note_pos(MEM32(ebp + -8), esi); } /* UMA: car world position (per-car animation speed) */
+     ecx = MEM32(ebp + -8);
+     eax = ecx + 0x20;
+     PUSH32(esp, esi);
+@@ -16466,6 +16468,8 @@ loc_0020D578: ;
+     MEM32(ebp + -72) = ecx;
+ 
+ loc_0020D587: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no car shadow under Uma cars */
++      if (MEM32(ebp + -64) == 0 && uma_ri_is_uma(MEM32(ebp + -8))) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -16830,6 +16834,10 @@ loc_0020D7B7: ;
+ loc_0020D7D9: ;
+     edx = MEM32(ebp + -20);
+     eax = MEM32(eax + edx * 4);
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: Uma cars always drawn with LOD A (B..D are clustered, blocky) */
++      if (uma_ri_is_uma(MEM32(ebp + -8)) && MEM32(MEM32(ebp + -76))) eax = MEM32(MEM32(ebp + -76)); }
++    { extern int uma_part_ok(uint32_t ri, uint32_t model); /* UMA: only the car's own parts on Uma cars */
++      if (eax && !uma_part_ok(MEM32(ebp + -8), eax)) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -22655,6 +22663,7 @@ loc_0020BF26: ;
+     MEM32(esi + 0x38) = ecx;
+ 
+ loc_0020BF37: ;
++    { extern void uma_note_pos(uint32_t ri, uint32_t mat); uma_note_pos(MEM32(ebp + -8), esi); } /* UMA: car world position (per-car animation speed) */
+     ecx = MEM32(ebp + -8);
+     eax = ecx + 0x20;
+     PUSH32(esp, esi);
+@@ -25670,6 +25679,8 @@ loc_0020D578: ;
+     MEM32(ebp + -72) = ecx;
+ 
+ loc_0020D587: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no car shadow under Uma cars */
++      if (MEM32(ebp + -64) == 0 && uma_ri_is_uma(MEM32(ebp + -8))) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -26034,6 +26045,10 @@ loc_0020D7B7: ;
+ loc_0020D7D9: ;
+     edx = MEM32(ebp + -20);
+     eax = MEM32(eax + edx * 4);
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: Uma cars always drawn with LOD A (B..D are clustered, blocky) */
++      if (uma_ri_is_uma(MEM32(ebp + -8)) && MEM32(MEM32(ebp + -76))) eax = MEM32(MEM32(ebp + -76)); }
++    { extern int uma_part_ok(uint32_t ri, uint32_t model); /* UMA: only the car's own parts on Uma cars */
++      if (eax && !uma_part_ok(MEM32(ebp + -8), eax)) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -33776,6 +33791,8 @@ loc_0020D578: ;
+     MEM32(ebp + -72) = ecx;
+ 
+ loc_0020D587: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no car shadow under Uma cars */
++      if (MEM32(ebp + -64) == 0 && uma_ri_is_uma(MEM32(ebp + -8))) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -34140,6 +34157,10 @@ loc_0020D7B7: ;
+ loc_0020D7D9: ;
+     edx = MEM32(ebp + -20);
+     eax = MEM32(eax + edx * 4);
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: Uma cars always drawn with LOD A (B..D are clustered, blocky) */
++      if (uma_ri_is_uma(MEM32(ebp + -8)) && MEM32(MEM32(ebp + -76))) eax = MEM32(MEM32(ebp + -76)); }
++    { extern int uma_part_ok(uint32_t ri, uint32_t model); /* UMA: only the car's own parts on Uma cars */
++      if (eax && !uma_part_ok(MEM32(ebp + -8), eax)) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     _cf = 0; /* nothing borrows from zero */
+@@ -39875,6 +39896,10 @@ loc_0020D7B7: ;
+ loc_0020D7D9: ;
+     edx = MEM32(ebp + -20);
+     eax = MEM32(eax + edx * 4);
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: Uma cars always drawn with LOD A (B..D are clustered, blocky) */
++      if (uma_ri_is_uma(MEM32(ebp + -8)) && MEM32(MEM32(ebp + -76))) eax = MEM32(MEM32(ebp + -76)); }
++    { extern int uma_part_ok(uint32_t ri, uint32_t model); /* UMA: only the car's own parts on Uma cars */
++      if (eax && !uma_part_ok(MEM32(ebp + -8), eax)) eax = 0; }
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 0 (32-bit) */
+     MEM32(ebp + -12) = eax;
+@@ -65132,6 +65157,8 @@ loc_00217BF6: ;
+     MEM8(eax + 0x51) = 2;
+ 
+ loc_00217C03: ;
++    { extern int uma_cti_model(uint32_t cti); /* UMA: no shadow under Uma cars */
++      if (uma_cti_model(MEM32(ebp + -92)) >= 0) MEM32(esi + 0x33C) = 0; }
+     eax = MEM32(esi + 0x340);
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(edx) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, edx (32-bit) */
+diff --git a/gen/recomp_0042.c b/gen/recomp_0042.c
+index 4c6d560..5ea29d6 100644
+--- a/gen/recomp_0042.c
++++ b/gen/recomp_0042.c
+@@ -67198,6 +67198,8 @@ loc_00218CA4: ;
+     _fa = (uint32_t)(edi) & 0xFFFFFFFFu; _fb = (uint32_t)(0x3CC74C) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp edi, 0x3CC74C (32-bit) */
+     if (CMP_EQ(_fa, _fb)) goto loc_00218CB8; /* je: equal / zero */
++    { extern int uma_carfx_skip(uint32_t obj, uint32_t slot); /* Uma: no tyre smoke / spew */
++      if (uma_carfx_skip(esi, edi)) goto loc_00218CB8; }
+ 
+ loc_00218CAC: ;
+     edx = MEM32(edi);
+@@ -68247,6 +68249,8 @@ loc_00218CA4: ;
+     _fa = (uint32_t)(edi) & 0xFFFFFFFFu; _fb = (uint32_t)(0x3CC74C) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp edi, 0x3CC74C (32-bit) */
+     if (CMP_EQ(_fa, _fb)) goto loc_00218CB8; /* je: equal / zero */
++    { extern int uma_carfx_skip(uint32_t obj, uint32_t slot); /* Uma: no tyre smoke / spew */
++      if (uma_carfx_skip(esi, edi)) goto loc_00218CB8; }
+ 
+ loc_00218CAC: ;
+     edx = MEM32(edi);
+diff --git a/gen/recomp_0041.c b/gen/recomp_0041.c
+--- a/gen/recomp_0041.c
++++ b/gen/recomp_0041.c
+@@ -16736,6 +16736,8 @@ void sub_001FB420(void)
+     if (CMP_LE(_fas, _fbs)) goto loc_001FB642; /* jle: less or equal (signed <=) */
+ 
+ loc_001FB63B: ;
++    { extern int uma_postrace_defer(uint32_t obj); /* UMA: results wait for the victory lap */
++      if (uma_postrace_defer(esi)) goto loc_001FB642; }
+     ecx = esi;
+     g_ebp = ebp; /* frame stays current across calls */
+     g_seh_ebp = ebp;
+@@ -16760,6 +16762,8 @@ void sub_001FB420(void)
+     if (CMP_EQ(_fa, _fb)) goto loc_001FB663; /* je: equal / zero */
+ 
+ loc_001FB65C: ;
++    { extern int uma_postrace_defer(uint32_t obj); /* UMA: results wait for the victory lap */
++      if (uma_postrace_defer(esi)) goto loc_001FB663; }
+     ecx = esi;
+     g_ebp = ebp; /* frame stays current across calls */
+     g_seh_ebp = ebp;
+@@ -22774,6 +22778,8 @@ void sub_001FD860(void)
+     PUSH32(esp, esi);
+     PUSH32(esp, edi);
+     esi = ecx;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no neon under Uma cars (texture [ri+0x348] NEONBLUR) */
++      if (uma_ri_is_uma(ecx)) goto loc_001FEA0B; }
+     if (CMP_EQ(_fa, _fb)) goto loc_001FEA0B; /* je: equal / zero */
+ 
+ loc_001FD88B: ;
+@@ -42568,6 +42574,7 @@ loc_00204D60: ;
+     PUSH32(esp, 0x40400000);
+     PUSH32(esp, eax);
+     MEM32(ebp + -20) = edi;
++    { extern void uma_note_ri(uint32_t ri); uma_note_ri(edi); } /* UMA: car being drawn (sub_000ACB30 hook) */
+     PUSH32(esp, 0x00204D94u); recomp_fp_top_st(g_fp_top); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_ebx(g_ebx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x00098370u, sub_00098370); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_edx = recomp_leaf_ld_edx(); g_ebx = recomp_leaf_ld_ebx(); g_esi = recomp_leaf_ld_esi(); g_edi = recomp_leaf_ld_edi(); g_esp = recomp_leaf_ld_esp(); g_fp_top = recomp_fp_top_ld(); /* call 0x00098370 */
+ 
+ loc_00204D94: ;
+@@ -44067,6 +44074,8 @@ loc_002058A3: ;
+     edx = MEM32(ecx + 0x384);
+     eax = MEM32(ecx + 0x38C);
+     edi = MEM32(ebp + -40);
++    { extern int uma_ri_lod_a(uint32_t ri); /* UMA: every slot as LOD A (slots without a B-D model were skipped: rivals missing parts) */
++      if (uma_ri_lod_a(ecx)) edi = 0; }
+     MEM32(ebp + -56) = edx;
+     _cf = 0; /* xor clears CF */
+     edx = 0; /* xor self */
+diff --git a/gen/recomp_0042.c b/gen/recomp_0042.c
+--- a/gen/recomp_0042.c
++++ b/gen/recomp_0042.c
+@@ -14569,6 +14569,8 @@
+     esi = 0xFE;
+ 
+ loc_0020C7C2: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no ground shadow fan (texture [ri+0x340]) under Uma cars */
++      if (uma_ri_is_uma(MEM32(ebp + -8))) goto loc_0020CAE2; }
+     eax = MEM32(0x3CC838);
+     if (0x18) _cf = (int)(((esi) >> (32 - (0x18))) & 1);
+     esi = esi << 0x18;
+@@ -23780,6 +23782,8 @@
+     esi = 0xFE;
+ 
+ loc_0020C7C2: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no ground shadow fan (texture [ri+0x340]) under Uma cars */
++      if (uma_ri_is_uma(MEM32(ebp + -8))) goto loc_0020CAE2; }
+     eax = MEM32(0x3CC838);
+     if (0x18) _cf = (int)(((esi) >> (32 - (0x18))) & 1);
+     esi = esi << 0x18;
+@@ -31893,6 +31897,8 @@
+     esi = 0xFE;
+ 
+ loc_0020C7C2: ;
++    { extern int uma_ri_is_uma(uint32_t ri); /* UMA: no ground shadow fan (texture [ri+0x340]) under Uma cars */
++      if (uma_ri_is_uma(MEM32(ebp + -8))) goto loc_0020CAE2; }
+     eax = MEM32(0x3CC838);
+     if (0x18) _cf = (int)(((esi) >> (32 - (0x18))) & 1);
+     esi = esi << 0x18;
+diff --git a/gen/recomp_0017.c b/gen/recomp_0017.c
+--- a/gen/recomp_0017.c
++++ b/gen/recomp_0017.c
+@@ -26222,7 +26222,9 @@ loc_000CBD75: ;
+     _fa = (uint32_t)(eax) & 0xFFFFFFFFu; _fb = (uint32_t)(4) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp eax, 4 (32-bit) */
+     SET_LO8(ecx, (CMP_EQ(_fa, _fb)) ? 1 : 0); /* sete */
+-    ecx = ecx + ecx + 3;
++    /* UMA mod (2026-12-08): Quick Race up to 5 opponents in every mode (was 3, 5 only in
++     * mode 4 = U.R.L.); Drag (mode 2) keeps 3. The wrap below takes the human players off. */
++    ecx = (eax == 2) ? 3u : 5u;
+     esi = ecx;
+     _fa = (uint32_t)(MEM32(0x41C338)) & 0xFFFFFFFFu; _fb = (uint32_t)(2) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp MEM32(0x41C338), 2 (32-bit) */
+diff --git a/gen/recomp_0019.c b/gen/recomp_0019.c
+index a7a7ec4..9b95b7d 100644
+--- a/gen/recomp_0019.c
++++ b/gen/recomp_0019.c
+@@ -18288,6 +18288,8 @@ loc_000DE466: ;
+     _fa = (uint32_t)(LO8(ebx)) & 0xFFu; _fas = (int32_t)(int8_t)(_fa); /* xor result */
+ 
+ loc_000DE468: ;
++    { extern int uma_hud_elem_hidden(uint32_t e); /* UMA: gauges replaced by the PACE panel stay hidden */
++      if (uma_hud_elem_hidden(esi)) SET_LO8(ebx, 0); }
+     edi = MEM32(esi);
+     _fa = (uint32_t)(edi) & 0xFFFFFFFFu; _fb = (uint32_t)(esi) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp edi, esi (32-bit) */
+@@ -18635,6 +18637,7 @@ void sub_000DE660(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_000DE660: ;
++    { extern void uma_hud_elem(uint32_t e, int kind); uma_hud_elem(ecx, 0); } /* UMA: stock gauge -> PACE panel */
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -19094,6 +19097,7 @@ void sub_000DE900(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_000DE900: ;
++    { extern void uma_hud_elem(uint32_t e, int kind); uma_hud_elem(ecx, 1); } /* UMA: stock gauge -> PACE panel */
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -20019,6 +20023,7 @@ loc_000DEDAD: ;
+     _fa = (uint32_t)(esp) & 0xFFFFFFFFu; _fas = (int32_t)(int32_t)(_fa); /* add result */
+ 
+ loc_000DEDB0: ;
++    { extern void uma_lb_name(uint32_t name, uint32_t racer); uma_lb_name(esi, MEM32(ebp + -8)); } /* UMA: her name in the standings */
+     edi = MEM32(ebp + -8);
+     ecx = edi;
+     g_ebp = ebp; /* frame stays current across calls */
+@@ -20114,6 +20119,7 @@ void sub_000DEE20(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_000DEE20: ;
++    { extern void uma_hud_elem(uint32_t e, int kind); uma_hud_elem(ecx, 4); } /* UMA: stock gauge -> PACE panel */
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -21627,6 +21633,7 @@ void sub_000DF800(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_000DF800: ;
++    { extern void uma_hud_elem(uint32_t e, int kind); uma_hud_elem(ecx, 2); } /* UMA: stock gauge -> PACE panel */
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -21736,6 +21743,7 @@ void sub_000DF890(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_000DF890: ;
++    { extern void uma_hud_elem(uint32_t e, int kind); uma_hud_elem(ecx, 3); } /* UMA: stock gauge -> PACE panel */
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -21763,6 +21771,7 @@ loc_000DF8AE: ;
+     PUSH32(esp, 0x000DF8BCu); recomp_fp_top_st(g_fp_top); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x0019D5B0u, sub_0019D5B0); g_eax = recomp_leaf_ld_eax(); g_ecx = recomp_leaf_ld_ecx(); g_edx = recomp_leaf_ld_edx(); g_esi = recomp_leaf_ld_esi(); g_esp = recomp_leaf_ld_esp(); g_fp_top = recomp_fp_top_ld(); /* call 0x0019D5B0 */
+ 
+ loc_000DF8BC: ;
++    { extern void uma_hud_nitro(float v); uma_hud_nitro((float)fp_top()); } /* UMA: FINAL SPURT bar */
+     MEMF(ebp + 8) = (float)fp_top(); /* fst */
+     g_fp_cmp = RECOMP_FCMP(fp_top(), MEMF(0x33FA8C)); g_fp_cc = RECOMP_FCMP_CC(g_fp_cmp); fp_pop(); /* fcomp dword ptr [0x33fa8c] */
+     eax = (eax & 0xFFFF0000u) | (uint32_t)(uint16_t)(((g_fp_top & 7u) << 11) | g_fp_cc); /* fnstsw ax <- fpu status */
+diff --git a/gen/recomp_0021.c b/gen/recomp_0021.c
+index 8cc8613..ae5ca1f 100644
+--- a/gen/recomp_0021.c
++++ b/gen/recomp_0021.c
+@@ -34784,6 +34784,8 @@ loc_0010049E: ;
+     PUSH32(esp, 0x001004A4u); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); RECOMP_ABI_CALL(0x000C3C90u, sub_000C3C90); g_ecx = recomp_leaf_ld_ecx(); g_esi = recomp_leaf_ld_esi(); g_edi = recomp_leaf_ld_edi(); g_esp = recomp_leaf_ld_esp(); /* call 0x000C3C90 */
+ 
+ loc_001004A4: ;
++    { extern void uma_hud_update(uint32_t hud, uint32_t player); /* UMA: own HUD panel, stock gauges hidden */
++      uma_hud_update(esi, edi); }
+     POP32(esp, edi);
+     POP32(esp, esi);
+     POP32(esp, ebp);
+diff --git a/gen/recomp_0022.c b/gen/recomp_0022.c
+index d84c5dd..714e4a6 100644
+--- a/gen/recomp_0022.c
++++ b/gen/recomp_0022.c
+@@ -2129,6 +2129,10 @@ void sub_001060C0(void)
+     (void)_fa; (void)_fb; (void)_fas; (void)_fbs;
+ 
+ loc_001060C0: ;
++    { extern int uma_postrace_hold(uint32_t obj); /* UMA: results board waits for the victory lap */
++      if (uma_postrace_hold(ecx)) { eax = ecx;
++    esp += 4; { recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_esp(g_esp); return; } /* ret */
++      } }
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+@@ -30114,6 +30118,8 @@ loc_0010F9CD: ;
+     POP32(esp, ebx);
+ 
+ loc_0010F9D2: ;
++    { extern uint32_t uma_pick_rival_car(uint32_t orig_cid, uint32_t player_ride); /* UMA: varied unique rival Umas */
++      esi = uma_pick_rival_car(esi, MEM32(ebp + 0x18)); }
+     PUSH32(esp, 0);
+     PUSH32(esp, 0);
+     PUSH32(esp, 1);
+diff --git a/gen/recomp_0042.c b/gen/recomp_0042.c
+index 4c6d560..901b65a 100644
+--- a/gen/recomp_0042.c
++++ b/gen/recomp_0042.c
+@@ -47139,6 +47148,8 @@ loc_00210D0B: ;
+     esp += 12; { recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_esp(g_esp); return; } /* ret 8 */
+ 
+ loc_00210D15: ;
++    { extern int uma_keep_stock_part(uint32_t ride, uint32_t slot); /* UMA: keep stock KIT00 exterior parts */
++      if (uma_keep_stock_part(ecx, eax)) goto loc_00210D00; }
+     edx = MEM32(ebp + 0xC);
+     PUSH32(esp, esi);
+     esi = MEM32(ecx + eax * 4 + 0x590);
+diff --git a/gen/recomp_0006.c b/gen/recomp_0006.c
+index c727d1a..019ebf4 100644
+--- a/gen/recomp_0006.c
++++ b/gen/recomp_0006.c
+@@ -14618,6 +14618,8 @@ void sub_00050AF0(void)
+     #define fp_st1() fp_st(1)
+ 
+ loc_00050AF0: ;
++    { extern int uma_no_jump_cam(void); /* UMA: no slow-motion jump camera for a Uma player */
++      if (uma_no_jump_cam()) { fp_push(0.0); esp += 4; recomp_fp_top_st(g_fp_top); recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_esp(g_esp); return; } }
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+diff --git a/gen/recomp_0007.c b/gen/recomp_0007.c
+index 337cac7..d6f1557 100644
+--- a/gen/recomp_0007.c
++++ b/gen/recomp_0007.c
+@@ -3041,6 +3041,8 @@ void sub_00055C80(void)
+     ebp = g_seh_ebp; /* fpo_leaf: inherit caller's frame */
+ 
+ loc_00055C80: ;
++    { extern void uma_cam_orbit(uint32_t cam, uint32_t esp_in); /* UMA: right stick orbits the chase camera */
++      uma_cam_orbit(ecx, esp); }
+     PUSH32(esp, ebx);
+     ebx = esp;
+     _fb = (uint32_t)(8) & 0xFFFFFFFFu; _fbs = (int32_t)(int32_t)(_fb); /* sub source, before the write */
+diff --git a/gen/recomp_0030.c b/gen/recomp_0030.c
+--- a/gen/recomp_0030.c
++++ b/gen/recomp_0030.c
+@@ -42080,6 +42080,10 @@ void sub_0016D2A0(void)
+     (void)_fa; (void)_fb; (void)_fas; (void)_fbs;
+ 
+ loc_0016D2A0: ;
++    { extern int uma_fe_push_hold(uint32_t fe, uint32_t esp_in); /* UMA: results board waits for the victory lap */
++      if (uma_fe_push_hold(ecx, esp)) {
++    esp += 16; { recomp_leaf_st_eax(g_eax); recomp_leaf_st_ecx(g_ecx); recomp_leaf_st_edx(g_edx); recomp_leaf_st_ebx(g_ebx); recomp_leaf_st_esi(g_esi); recomp_leaf_st_edi(g_edi); recomp_leaf_st_esp(g_esp); return; } /* ret 12 */
++      } }
+     PUSH32(esp, ebp);
+     ebp = esp;
+     g_ebp = ebp; /* publish frame for frameless callees */
+diff --git a/gen/recomp_0037.c b/gen/recomp_0037.c
+--- a/gen/recomp_0037.c
++++ b/gen/recomp_0037.c
+@@ -22408,6 +22408,8 @@ void sub_001C31F0(void)
+     _fa = (uint32_t)(ecx) & 0xFFFFFFFFu; _fb = (uint32_t)(0) & 0xFFFFFFFFu;
+     _fas = (int32_t)(int32_t)(_fa); _fbs = (int32_t)(int32_t)(_fb); /* cmp ecx, 0 (32-bit) */
+     if (CMP_EQ(_fa, _fb)) goto loc_001C3323; /* je: equal / zero */
++    { extern int uma_no_skids(void); /* UMA: no tyre skid marks on the road */
++      if (uma_no_skids()) goto loc_001C3323; }
+ 
+ loc_001C3222: ;
+     ecx = ebp + -144;

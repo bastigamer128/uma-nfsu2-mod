@@ -1,0 +1,120 @@
+{
+  "id": "suzuka",
+  "name": "Silence Suzuka",
+  "index": 5,
+  "logo": {
+    "colors": [
+      "#7DFFB0",
+      "#00B86B"
+    ],
+    "outline": "#B34A00"
+  },
+  "portrait": {},
+  "car": "SUPRA",
+  "model": "Modelos/silence_suzuka.glb",
+  "stem": "silence_suzuka",
+  "rig": "cygames",
+  "bake_params": {
+    "target_tris": 3300,
+    "face_tris": 950,
+    "ref_height_factor": 0.8788,
+    "drop_materials": [
+      "mtl_bdy1002_00"
+    ],
+    "arm_swing": 200.0,
+    "arm_bias": -35.0,
+    "elbow": 85.0,
+    "elbow_pump": 15.0,
+    "cycle": "sprint"
+  },
+  "hires_source": null,
+  "parts": [
+    "SUPRA_KIT00_BODY_A",
+    "SUPRA_KIT00_FRONT_BUMPER_A",
+    "SUPRA_BASE_A",
+    "SUPRA_KIT00_REAR_BUMPER_A",
+    "SUPRA_KIT00_ROOF_A",
+    "SUPRA_KIT00_SKIRT_A",
+    "SUPRA_KIT00_TRUNK_A",
+    "SUPRA_KIT00_DOOR_RIGHT_A",
+    "SUPRA_KIT00_DOOR_LEFT_A",
+    "SUPRA_KIT00_HOOD_A"
+  ],
+  "texture": {
+    "hash": "0x6ED95AB5",
+    "name": "SUPRA_BADGING",
+    "texinfo": "own"
+  },
+  "shadow_hashes": [
+    "0x0E092ADA",
+    "0x0E092B3F"
+  ],
+  "hitbox": {
+    "length": 0.7,
+    "width": 0.45,
+    "height": 1.6,
+    "wheels": [
+      [
+        0.58,
+        0.42,
+        0.45
+      ],
+      [
+        0.58,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        0.42,
+        0.45
+      ]
+    ]
+  },
+  "camera": {
+    "y": -0.02,
+    "z": 1.14
+  },
+  "physics": {
+    "mass": 0.7,
+    "inertia_scale": 0.25,
+    "yaw_inertia": 0.6,
+    "tyre_slip_deg": 5.0,
+    "tyre_grip_scale": 3.0,
+    "steering_rate": 2.6,
+    "brake": 0.9,
+    "handbrake": 0.0,
+    "drift_recovery": 40.0
+  },
+  "voices": {
+    "greet": {
+      "wav": "suzuka_greet.wav",
+      "src": "sound assets/Silence suzuka/Silence Suzuka’s Adorable Reaction to Losing a Card Game (ASMR) Umamusume.mp3",
+      "ffmpeg": [
+        "-ss",
+        "5.0",
+        "-to",
+        "8.0",
+        "-af",
+        "volume=14dB,afade=t=out:st=7.80:d=0.2"
+      ]
+    },
+    "run": {
+      "wav": "suzuka_run1.wav",
+      "src": "sound assets/Silence suzuka/Silence Suzuka’s Adorable Reaction to Losing a Card Game (ASMR) Umamusume.mp3",
+      "ffmpeg": [
+        "-ss",
+        "5.0",
+        "-to",
+        "8.0",
+        "-af",
+        "volume=14dB,afade=t=out:st=7.80:d=0.2"
+      ]
+    }
+  }
+}

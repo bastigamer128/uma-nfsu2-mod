@@ -1,0 +1,27 @@
+# Nada del juego ni de Uma Musume entra al repo
+nfsu2x/
+gen/
+backup_orig/
+extracted/
+Modelos/
+Modelos_Opt/
+sound assets/
+uma_anim_pkg/
+fx_src/
+build_switch/
+build_switch_vk/
+*.BIN
+*.bin
+*.xbe
+*.LZC
+*.glb
+*.anim
+*.wav
+*.mp3
+*.utex
+*.ulog
+*.rgba
+*.nro
+__pycache__/
+*.pyc
+*.log

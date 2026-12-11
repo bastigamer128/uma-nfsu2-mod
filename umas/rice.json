@@ -1,0 +1,123 @@
+{
+  "id": "rice",
+  "name": "Rice Shower",
+  "index": 11,
+  "logo": {
+    "colors": [
+      "#C9B8FF",
+      "#5B3FC8"
+    ],
+    "outline": "#2A1A5E"
+  },
+  "portrait": {},
+  "car": "G35",
+  "model": "Modelos/rice_shower.glb",
+  "stem": "rice_shower",
+  "rig": "cygames",
+  "bake_params": {
+    "target_tris": 3300.0,
+    "face_tris": 700.0,
+    "ref_height_factor": 0.8788,
+    "drop_materials": [
+      "mtl_bdy1030_00.001"
+    ],
+    "arm_swing": 200.0,
+    "arm_bias": -35.0,
+    "elbow": 85.0,
+    "elbow_pump": 15.0,
+    "cycle": "sprint",
+    "apply_pose": true,
+    "world_axes": true
+  },
+  "hires_source": null,
+  "parts": [
+    "G35_KIT00_BODY_A",
+    "G35_KIT00_FRONT_BUMPER_A",
+    "G35_BASE_A",
+    "G35_KIT00_REAR_BUMPER_A",
+    "G35_KIT00_ROOF_A",
+    "G35_KIT00_SKIRT_A",
+    "G35_KIT00_TRUNK_A",
+    "G35_KIT00_DOOR_RIGHT_A",
+    "G35_KIT00_DOOR_LEFT_A",
+    "G35_KIT00_HOOD_A",
+    "G35_KIT00_BRAKELIGHT_A"
+  ],
+  "texture": {
+    "hash": "0xD928E299",
+    "name": "G35_BADGING",
+    "texinfo": "own"
+  },
+  "shadow_hashes": [
+    "0xC249AF3E",
+    "0xC249AFA3"
+  ],
+  "hitbox": {
+    "length": 0.7,
+    "width": 0.45,
+    "height": 1.6,
+    "wheels": [
+      [
+        0.58,
+        0.42,
+        0.45
+      ],
+      [
+        0.58,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        0.42,
+        0.45
+      ]
+    ]
+  },
+  "camera": {
+    "y": -0.02,
+    "z": 1.14
+  },
+  "physics": {
+    "mass": 0.7,
+    "inertia_scale": 0.25,
+    "yaw_inertia": 0.6,
+    "tyre_slip_deg": 5.0,
+    "tyre_grip_scale": 3.0,
+    "steering_rate": 2.6,
+    "brake": 0.9,
+    "handbrake": 0.0,
+    "drift_recovery": 40.0
+  },
+  "voices": {
+    "greet": {
+      "wav": "rice_greet.wav",
+      "src": "sound assets/Rice shower/tsuiteku-rice-shower-uma-musume.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.0",
+        "-to",
+        "0.93",
+        "-af",
+        "volume=13.5dB,afade=t=in:d=0.01,afade=t=out:st=0.81:d=0.12"
+      ]
+    },
+    "run": {
+      "wav": "rice_run1.wav",
+      "src": "sound assets/Rice shower/tsuiteku-rice-shower-uma-musume.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.0",
+        "-to",
+        "0.93",
+        "-af",
+        "volume=13.5dB,afade=t=in:d=0.01,afade=t=out:st=0.81:d=0.12"
+      ]
+    }
+  }
+}

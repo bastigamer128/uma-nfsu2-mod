@@ -1,0 +1,105 @@
+{
+  "id": "haru",
+  "name": "Haru Urara",
+  "index": 0,
+  "logo": {
+    "colors": [
+      "#FF9AD5",
+      "#FF2E8B"
+    ],
+    "outline": "#9C0050"
+  },
+  "portrait": {
+    "up": -0.03
+  },
+  "car": "MIATA",
+  "model": "Modelos/haru_urara__umamusume.glb",
+  "stem": "haru_urara",
+  "rig": "mixamo",
+  "bake_params": {
+    "target_tris": 2300,
+    "ref_height_factor": 0.9817702918139599,
+    "arm_swing": 200.0,
+    "arm_bias": -35.0,
+    "elbow": 85.0,
+    "elbow_pump": 15.0,
+    "cycle": "sprint"
+  },
+  "hires_source": "Modelos/haru_urara__umamusume.glb",
+  "parts": [
+    "MIATA_KIT00_BODY_A",
+    "MIATA_KIT00_REAR_BUMPER_A",
+    "MIATA_KIT00_FRONT_BUMPER_A",
+    "MIATA_KIT00_ROOF_A",
+    "MIATA_BASE_A",
+    "MIATA_KIT00_SKIRT_A",
+    "MIATA_KIT00_HOOD_A",
+    "MIATA_KIT00_DOOR_LEFT_A",
+    "MIATA_KIT00_DOOR_RIGHT_A",
+    "MIATA_KIT00_TRUNK_A"
+  ],
+  "texture": {
+    "hash": "0x7EDD4496",
+    "name": "MIATA_BADGING",
+    "texinfo": "own"
+  },
+  "shadow_hashes": [
+    "0x1E8A50DB",
+    "0x1E8A5140"
+  ],
+  "hitbox": {
+    "length": 0.7,
+    "width": 0.45,
+    "height": 1.6,
+    "wheels": [
+      [
+        0.58,
+        0.42,
+        0.45
+      ],
+      [
+        0.58,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        0.42,
+        0.45
+      ]
+    ]
+  },
+  "camera": {
+    "y": -0.02,
+    "z": 1.14
+  },
+  "physics": {
+    "mass": 0.7,
+    "inertia_scale": 0.25,
+    "yaw_inertia": 0.6,
+    "tyre_slip_deg": 5.0,
+    "tyre_grip_scale": 3.0,
+    "steering_rate": 2.6,
+    "brake": 0.9,
+    "handbrake": 0.0,
+    "drift_recovery": 40.0
+  },
+  "voices": {
+    "greet": {
+      "wav": "haru_greet.wav",
+      "src": "sound assets/Haru urara/haru-urara-introduction.mp3"
+    },
+    "run": {
+      "wav": "haru_run1.wav",
+      "src": "sound assets/Haru urara/urara_xC0V6sg.mp3"
+    }
+  },
+  "cutin": {
+    "arm": "down"
+  }
+}

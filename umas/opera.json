@@ -1,0 +1,121 @@
+{
+  "id": "opera",
+  "name": "T.M. Opera O",
+  "index": 8,
+  "logo": {
+    "colors": [
+      "#FFF06B",
+      "#FF9A00"
+    ],
+    "outline": "#9A1E8C"
+  },
+  "portrait": {},
+  "car": "350Z",
+  "model": "Modelos/t.m._opera_o.glb",
+  "stem": "tm_opera_o",
+  "rig": "cygames",
+  "bake_params": {
+    "target_tris": 2900.0,
+    "face_tris": 700.0,
+    "ref_height_factor": 0.8788,
+    "drop_materials": [
+      "mtl_bdy1015_00"
+    ],
+    "arm_swing": 200.0,
+    "arm_bias": -35.0,
+    "elbow": 85.0,
+    "elbow_pump": 15.0,
+    "cycle": "sprint"
+  },
+  "hires_source": null,
+  "parts": [
+    "350Z_KIT00_BODY_A",
+    "350Z_KIT00_FRONT_BUMPER_A",
+    "350Z_BASE_A",
+    "350Z_KIT00_REAR_BUMPER_A",
+    "350Z_KIT00_ROOF_A",
+    "350Z_KIT00_SKIRT_A",
+    "350Z_KIT00_TRUNK_A",
+    "350Z_KIT00_DOOR_RIGHT_A",
+    "350Z_KIT00_DOOR_LEFT_A",
+    "350Z_KIT00_HOOD_A",
+    "350Z_KIT00_BRAKELIGHT_A"
+  ],
+  "texture": {
+    "hash": "0xE490B3FC",
+    "name": "350Z_BADGING",
+    "texinfo": "own"
+  },
+  "shadow_hashes": [
+    "0x3AABAD01",
+    "0x3AABAD66"
+  ],
+  "hitbox": {
+    "length": 0.7,
+    "width": 0.45,
+    "height": 1.6,
+    "wheels": [
+      [
+        0.58,
+        0.42,
+        0.45
+      ],
+      [
+        0.58,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        0.42,
+        0.45
+      ]
+    ]
+  },
+  "camera": {
+    "y": -0.02,
+    "z": 1.14
+  },
+  "physics": {
+    "mass": 0.7,
+    "inertia_scale": 0.25,
+    "yaw_inertia": 0.6,
+    "tyre_slip_deg": 5.0,
+    "tyre_grip_scale": 3.0,
+    "steering_rate": 2.6,
+    "brake": 0.9,
+    "handbrake": 0.0,
+    "drift_recovery": 40.0
+  },
+  "voices": {
+    "greet": {
+      "wav": "opera_greet.wav",
+      "src": "sound assets/TM opera/tm-opera-on-laugh-uma-musume-pretty-derby_QvkzCd2.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.28",
+        "-to",
+        "2.17",
+        "-af",
+        "volume=3.5dB,afade=t=in:d=0.02,afade=t=out:st=2.02:d=0.15"
+      ]
+    },
+    "run": {
+      "wav": "opera_run1.wav",
+      "src": "sound assets/TM opera/tm-opera-on-laugh-uma-musume-pretty-derby_QvkzCd2.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.28",
+        "-to",
+        "2.17",
+        "-af",
+        "volume=3.5dB,afade=t=in:d=0.02,afade=t=out:st=2.02:d=0.15"
+      ]
+    }
+  }
+}

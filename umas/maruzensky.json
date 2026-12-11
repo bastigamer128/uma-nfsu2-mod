@@ -1,0 +1,127 @@
+{
+  "id": "maruzensky",
+  "name": "Maruzensky",
+  "index": 4,
+  "logo": {
+    "colors": [
+      "#FF9E5E",
+      "#FF1A3C"
+    ],
+    "outline": "#7A0016"
+  },
+  "portrait": {},
+  "car": "SKYLINE",
+  "model": "Modelos/umamusume_maruzensky_summer.glb",
+  "stem": "maruzensky",
+  "rig": "cygames",
+  "bake_params": {
+    "target_tris": 2950.0,
+    "face_tris": 700.0,
+    "ref_height_factor": 0.8788,
+    "drop_materials": [
+      "mtl_bdy1004_30.001",
+      "mtl_bdy1004_30_Alpha0.001",
+      "mtl_bdy1004_30_Alpha1.001",
+      "mtl_chr1004_30_hair_Alpha0",
+      "mtl_bdy1004_30_Alpha0",
+      "mtl_bdy1004_30_Alpha1"
+    ],
+    "world_axes": true,
+    "apply_pose": true,
+    "arm_swing": 200.0,
+    "arm_bias": -35.0,
+    "elbow": 85.0,
+    "elbow_pump": 15.0,
+    "cycle": "sprint"
+  },
+  "hires_source": null,
+  "parts": [
+    "SKYLINE_KIT00_BODY_A",
+    "SKYLINE_BASE_A",
+    "SKYLINE_KIT00_REAR_BUMPER_A",
+    "SKYLINE_KIT00_ROOF_A",
+    "SKYLINE_KIT00_SKIRT_A",
+    "SKYLINE_KIT00_TRUNK_A",
+    "SKYLINE_KIT00_DOOR_RIGHT_A",
+    "SKYLINE_KIT00_DOOR_LEFT_A",
+    "SKYLINE_KIT00_HOOD_A",
+    "SKYLINE_KIT00_BRAKELIGHT_A"
+  ],
+  "texture": {
+    "hash": "0x29C86189",
+    "name": "SKYLINE_BADGING",
+    "texinfo": "own"
+  },
+  "shadow_hashes": [
+    "0x26D90C2E",
+    "0x26D90C93"
+  ],
+  "hitbox": {
+    "length": 0.7,
+    "width": 0.45,
+    "height": 1.6,
+    "wheels": [
+      [
+        0.58,
+        0.42,
+        0.45
+      ],
+      [
+        0.58,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        -0.42,
+        -0.45
+      ],
+      [
+        -0.62,
+        0.42,
+        0.45
+      ]
+    ]
+  },
+  "camera": {
+    "y": -0.02,
+    "z": 1.14
+  },
+  "physics": {
+    "mass": 0.7,
+    "inertia_scale": 0.25,
+    "yaw_inertia": 0.6,
+    "tyre_slip_deg": 5.0,
+    "tyre_grip_scale": 3.0,
+    "steering_rate": 2.6,
+    "brake": 0.9,
+    "handbrake": 0.0,
+    "drift_recovery": 40.0
+  },
+  "voices": {
+    "greet": {
+      "wav": "maruzensky_greet.wav",
+      "src": "sound assets/Maruzensky/Maru.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.0",
+        "-to",
+        "3.0",
+        "-af",
+        "afade=t=out:st=2.80:d=0.2"
+      ]
+    },
+    "run": {
+      "wav": "maruzensky_run1.wav",
+      "src": "sound assets/Maruzensky/Maru.mp3",
+      "ffmpeg": [
+        "-ss",
+        "0.0",
+        "-to",
+        "3.0",
+        "-af",
+        "afade=t=out:st=2.80:d=0.2"
+      ]
+    }
+  }
+}
